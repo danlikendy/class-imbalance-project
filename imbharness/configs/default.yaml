@@ -1,0 +1,6 @@
+c_fn: 5.0
+c_fp: 1.0
+max_fpr: null
+min_recall: null
+penalty: 1000.0
+n_thresholds: 99

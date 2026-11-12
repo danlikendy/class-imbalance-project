@@ -3,18 +3,24 @@
 
 \subsection{Описание наборов данных, разбиений и вычислительной инфраструктуры}
 \label{sec:ch3-1}
+Базовый протокол: train на прошлом периоде, подбор операторов и \(t^*\) на val, одна оценка на будущем temporal test \cite{rubachev2025tabred}. Открытые наборы: кредитные таблицы (Give Me Some Credit / Home Credit или аналоги) и classification-подмножество TabReD. Синтетический набор с контролируемым IR используется для отладки runner. Инфраструктура: Python, фиксированные seed, лог trial в JSON.
 
 \subsection{Настройка базовых методов и воспроизведение эталонных результатов}
 \label{sec:ch3-2}
+Фиксируются гиперпараметры CatBoost/XGBoost в разумном grid, class weights \(\in\{\mathrm{None}, \mathrm{Balanced}\}\), resampling \(\in\{\mathrm{none}, \mathrm{undersample}, \mathrm{SMOTE}\}\) только на train. Пороги: \(0{,}5\), max F1, cost-optimal. Воспроизведение эталона - таблица метрик без агента (ручной R1).
 
 \subsection{Результаты экспериментов и сравнение с state-of-the-art}
 \label{sec:ch3-3}
+Целевая таблица: метод \(\times\) датасет \(\times\) split \(\times\) PR-AUC / expected cost / recall at constraint. SOTA здесь - не vision long-tail, а сильные tabular baseline (GBDT, AutoML, TabPFN) \cite{beyondrebalancing2025,mallm2026}. Агент сравнивается с ручным R1: автоматизация и стабильность выбора конфига на нескольких задачах не менее важны, чем точечный выигрыш.
 
 \subsection{Интерпретация результатов, анализ ошибок и устойчивости}
 \label{sec:ch3-4}
+Разбор по шести провалам \cite{priors2026}: сломал ли resampling калибровку; вырос ли overlap; сработал ли temporal split иначе, чем random. Error analysis - FN с высокой суммой (если cost симулирован) и FP в head-сегменте. Если harness \(\approx\) ручной R1, фиксируем результат автоматизации протокола. Если хуже - указываем шум val и overfitting поиска.
 
 \subsection{Оценка воспроизводимости и готовности к промышленному внедрению}
 \label{sec:ch3-5}
+Критерии: spec.yaml + report.json без ручных правок test; запрет leakage в \texttt{debug\_leakage}; совпадение метрик при повторном запуске с тем же seed. Для банка тот же контур без публикации сырых данных. LLM API - опциональная надстройка; runner без LLM должен воспроизводиться offline.
 
 \subsection{Выводы по экспериментальной главе и перспективы развития}
 \label{sec:ch3-6}
+Ожидаемый вывод: cost-aware threshold на GBDT даёт основной эффект относительно F1; ImbHarness воспроизводит этот эффект автоматически по диагнозу IR/drift/cost. Перспективы: example-dependent cost при наличии EAD/LGD; MCTS-поиск; tabular FM как ещё один \texttt{fit\_model}. Не обещаем мультиагентный комитет и LLM-предсказание дефолта.
