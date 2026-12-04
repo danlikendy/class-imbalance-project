@@ -2,24 +2,24 @@
 
 ВКР: **Разработка предметно-ориентированных подходов к задачам с дисбалансом классов**.
 
-Метод работы: **ImbHarness** - узкий harness поиска cost-aware стратегии (class weights / resampling на train / threshold) на credit scoring. LLM не классифицирует заявки. Выбор обоснован в `docs/research/imbalance-solutions-2026.md`.
+Текст работы ведётся в Google Doc:  
+https://docs.google.com/document/d/1MJsiNSS40Awlf-u8cwWGXgz5fwjttnRmHw5xBRmPG-w/edit
 
-**Автор:** Цыганцов Артём Сергеевич, МО26-1м, ОП «Инженер машинного обучения», Финансовый университет.
+Метод: **ImbHarness** — поиск cost-aware стратегии (веса, перевыборка на train, порог) при дисбалансе. LLM заявки не классифицирует. Обоснование выбора: `docs/research/imbalance-solutions-2026.md`.
 
+**Автор:** Цыганцов Артём Сергеевич, МО26-1м, ОП «Инженер машинного обучения», Финансовый университет.  
 **Научный руководитель:** д.т.н., проф. Емельянов Виталий Александрович.
 
-## Цель
+## Что уже считается
 
-Реализовать и сравнить ImbHarness с F1-pipeline и ручным cost-threshold на открытых таблицах и TabReD (temporal split).
+`python -m imbharness.cli` — runner без LLM на синтетике: диагноз, логистическая регрессия, веса, undersample/oversample, порог по стоимости и по F1, temporal split, одна оценка test.
+
+CatBoost, SMOTE, калибровка и агентный поиск в runner пока не входят.
 
 ## Состав
 
-| Компонент | Описание |
-|-----------|----------|
-| `main.tex`, `parts/`, `include/` | Текст ВКР |
-| `references.bib` | Библиография |
-| `imbharness/` | Runner операторов (без LLM) |
-| `docs/research/` | Ресерч и выбор метода |
-| `docs/reference/` | Методичка, заявление |
-
-PDF: `make` (XeLaTeX). Runner: `python -m imbharness.cli`.
+| Путь | Что это |
+|---|---|
+| `imbharness/` | Runner и спецификация стоимости |
+| `docs/research/` | Ресерч, из которого выбран метод |
+| `docs/reference/` | Методичка кафедры по ВКР |
