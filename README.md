@@ -12,9 +12,22 @@ https://docs.google.com/document/d/1MJsiNSS40Awlf-u8cwWGXgz5fwjttnRmHw5xBRmPG-w/
 
 ## Что уже считается
 
-`python -m imbharness.cli` — runner без LLM на синтетике: диагноз, логистическая регрессия, веса, undersample/oversample, порог по стоимости и по F1, temporal split, одна оценка test.
+`python -m imbharness.cli` — синтетика с меткой времени: логистическая регрессия, веса, undersample/oversample, порог по цене и по F1, одна оценка будущего среза.
 
-CatBoost, SMOTE, калибровка и агентный поиск в runner пока не входят.
+Открытые таблицы, без даты заявки, разрез стратифицированный 60/20/20:
+
+```bash
+python -m imbharness.cli --dataset giveme \
+  --resamples none,undersample,oversample,smote \
+  --out results/giveme.json
+
+python -m imbharness.cli --dataset credit-g \
+  --models logit,catboost \
+  --resamples none,undersample,oversample,smote \
+  --out results/credit-g.json
+```
+
+Give Me Some Credit — обучающая часть Kaggle, файл OpenML 45577. Немецкий кредит — OpenML 31 (`credit-g`). На большой таблице в этом прогоне только логистическая регрессия. CatBoost проходит ту же сетку на `credit-g`. Калибровки и языковой модели в прогоне нет. При равной цене на проверке остаётся настройка без копирования строк.
 
 ## Состав
 

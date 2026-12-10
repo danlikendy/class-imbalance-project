@@ -53,7 +53,9 @@ def threshold_report(y_true, scores, t: float, spec: Spec) -> dict:
     out = ranking_metrics(y_true, scores)
     out.update(rates(y_true, pred))
     out["f1"] = float(f1_score(y_true, pred, zero_division=0))
-    out["expected_cost"] = expected_cost(y_true, pred, spec)
+    cost = expected_cost(y_true, pred, spec)
+    out["expected_cost"] = cost
+    out["cost_per_row"] = float(cost / max(len(y_true), 1))
     out["J"] = objective(y_true, pred, spec)
     out["threshold"] = float(t)
     return out
