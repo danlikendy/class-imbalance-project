@@ -48,7 +48,7 @@
 
 ### 2.3. Resampling в 2024–2026: не умирает, но и не ядро
 
-- Теория SMOTE (Bej et al. / связанные работы, arXiv:2402.03819): при дефолтных параметрах SMOTE **асимптотически копирует** меньшинство; плотность у границы support падает. На 1300+ таблицах **«ничего не делать» часто конкурентоспособно** с LightGBM / RF / logit.
+- Sakho, Malherbe, Scornet, arXiv:2402.03819 (ред. 17.03.2026): при дефолтном K SMOTE **асимптотически копирует** меньшинство; плотность у границы support падает. На 13 табличных наборах **«ничего не делать» конкурентоспособно** с LightGBM, настроенным случайным лесом и логистической регрессией.
 - Когда IR искусственно раздувают, лучше ведёт себя модификация вроде Multivariate Gaussian SMOTE, а не глубокая генерация.
 - VAE/GAN/diffusion (CTVAE 2025, Diffusion-GAN oversampling TKDE 2025) выигрывают на сложных плотностях и достаточном объёме. На малых кредитных выборках часто проигрывают SMOTE или no-resample.
 - Сравнительное исследование 2026 (Electronics): на Bank Marketing SMOTE дал лучший recall меньшинства, Gaussian Copula — лучшую fidelity; CTGAN/TVAE при дефолтных настройках слабее. **Fidelity ≠ качество классификации** (корреляция около −0.30).
@@ -362,7 +362,7 @@ LLM **не видит test**. LLM **не классифицирует строк
 
 ### Resampling и генерация
 
-8. Theoretical analysis of SMOTE / MGS. arXiv:2402.03819, 2024. https://arxiv.org/abs/2402.03819
+8. Sakho A., Malherbe E., Scornet E. Do We Need Rebalancing Strategies? A Theoretical and Empirical Study around SMOTE and Its Variants. arXiv:2402.03819, 2024, ред. 17.03.2026. https://arxiv.org/abs/2402.03819
 9. CTVAE: Contrastive Tabular VAE for imbalance data. *KAIS*, 2025. https://doi.org/10.1007/s10115-025-02377-7
 10. Improving SMOTE via fusing conditional VAE. *Applied Intelligence*, 2025. https://doi.org/10.1007/s10489-025-06692-y
 11. Diffusion GAN-Based Oversampling for Imbalanced Tabular Data. *IEEE TKDE*, 2025. https://doi.org/10.1109/tkde.2025.3639433
