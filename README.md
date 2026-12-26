@@ -1,5 +1,28 @@
 # Class Imbalance Lab
 
+**When does class weighting leave a classifier unchanged?** For binary labels, the balanced weight of class *c* is *n / (2 n_c)*. Equal class counts give unit weights. With the same training rows and solver settings, the weighted and unweighted objectives coincide. Changing the sampled rows can still change the model.
+
+[Experiment](examples/balanced.py) · [Paired results](results/balanced.csv) · [Leakage control](results/leakage.csv) · [Calibration and thresholds](results/risk.csv)
+
+Across 30 seeds on each of two datasets, all **120 fully balanced pairs** had zero recorded differences in parameters, probabilities and threshold decisions. This is an empirical check of a known identity. It says nothing about which sampling method generalizes best.
+
+### Can a model appear predictive on random labels?
+
+Mean balanced accuracy over ten seeds, using 1-nearest neighbour on noise:
+
+| Resampler | Before splitting | Inside each training fold |
+|---|---:|---:|
+| RandomOverSampler | 0.967 | 0.500 |
+| SMOTE | 0.905 | 0.501 |
+
+Resampling before splitting also changes the validation population. The contrast illustrates a broken evaluation protocol. It does not estimate bias on real data.
+
+### Reproduce
+
+Use Python 3.12 and the commands below. The paired experiment needs no external dataset. The additional risk experiment uses a separate requirements file and overwrites its result CSVs. The Russian sections document the controls, data splits and measurement limits.
+
+## Эксперимент с весами классов
+
 Эксперимент с логистической регрессией в scikit-learn. Проверяем, как меняются коэффициенты, вероятности и решения при включении `class_weight="balanced"` после случайного ресемплинга.
 
 ## Запуск
