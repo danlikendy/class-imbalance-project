@@ -1,0 +1,163 @@
+{
+  "diagnose": {
+    "n_train": 90000,
+    "n_pos": 6016,
+    "ir": 13.960106382978724,
+    "n_features": 10,
+    "overlap_proxy": 1.581821893539145,
+    "mean_psi": 0.00018730137970781593,
+    "ir_val": 13.962593516209477
+  },
+  "spec": {
+    "c_fn": 5.0,
+    "c_fp": 1.0
+  },
+  "best_config": {
+    "model": "logit",
+    "class_weight": "balanced",
+    "resample": "none",
+    "threshold": 0.61,
+    "calibrate": false
+  },
+  "trials": [
+    {
+      "model": "logit",
+      "class_weight": null,
+      "resample": "none",
+      "t_cost": 0.13,
+      "t_f1": 0.13,
+      "J": 8342.0,
+      "val_cost_per_row": 0.2780666666666667,
+      "val_recall": 0.29276807980049874,
+      "val_precision": 0.3191952147906471
+    },
+    {
+      "model": "logit",
+      "class_weight": null,
+      "resample": "undersample",
+      "t_cost": 0.6,
+      "t_f1": 0.62,
+      "J": 7463.0,
+      "val_cost_per_row": 0.24876666666666666,
+      "val_recall": 0.44488778054862843,
+      "val_precision": 0.31971326164874553
+    },
+    {
+      "model": "logit",
+      "class_weight": null,
+      "resample": "oversample",
+      "t_cost": 0.6,
+      "t_f1": 0.64,
+      "J": 7408.0,
+      "val_cost_per_row": 0.24693333333333334,
+      "val_recall": 0.456857855361596,
+      "val_precision": 0.3181660298714832
+    },
+    {
+      "model": "logit",
+      "class_weight": null,
+      "resample": "smote",
+      "t_cost": 0.62,
+      "t_f1": 0.64,
+      "J": 7565.0,
+      "val_cost_per_row": 0.25216666666666665,
+      "val_recall": 0.43241895261845387,
+      "val_precision": 0.3161925601750547
+    },
+    {
+      "model": "logit",
+      "class_weight": "balanced",
+      "resample": "none",
+      "t_cost": 0.61,
+      "t_f1": 0.64,
+      "J": 7408.0,
+      "val_cost_per_row": 0.24693333333333334,
+      "val_recall": 0.4428927680798005,
+      "val_precision": 0.32755440796753965
+    },
+    {
+      "model": "logit",
+      "class_weight": "balanced",
+      "resample": "undersample",
+      "t_cost": 0.6,
+      "t_f1": 0.62,
+      "J": 7463.0,
+      "val_cost_per_row": 0.24876666666666666,
+      "val_recall": 0.44488778054862843,
+      "val_precision": 0.31971326164874553
+    },
+    {
+      "model": "logit",
+      "class_weight": "balanced",
+      "resample": "oversample",
+      "t_cost": 0.6,
+      "t_f1": 0.64,
+      "J": 7408.0,
+      "val_cost_per_row": 0.24693333333333334,
+      "val_recall": 0.456857855361596,
+      "val_precision": 0.3181660298714832
+    },
+    {
+      "model": "logit",
+      "class_weight": "balanced",
+      "resample": "smote",
+      "t_cost": 0.62,
+      "t_f1": 0.64,
+      "J": 7565.0,
+      "val_cost_per_row": 0.25216666666666665,
+      "val_recall": 0.43241895261845387,
+      "val_precision": 0.3161925601750547
+    }
+  ],
+  "test": {
+    "cost_threshold": {
+      "roc_auc": 0.7975750390054511,
+      "pr_auc": 0.32025578463916443,
+      "fpr": 0.06508305054474013,
+      "recall": 0.4458852867830424,
+      "precision": 0.329160530191458,
+      "f1": 0.37873331921203135,
+      "expected_cost": 7377.0,
+      "cost_per_row": 0.2459,
+      "J": 7377.0,
+      "threshold": 0.61
+    },
+    "f1_threshold": {
+      "roc_auc": 0.7975750390054511,
+      "pr_auc": 0.32025578463916443,
+      "fpr": 0.05240221468119307,
+      "recall": 0.4084788029925187,
+      "precision": 0.35826771653543305,
+      "f1": 0.3817292006525285,
+      "expected_cost": 7397.0,
+      "cost_per_row": 0.24656666666666666,
+      "J": 7397.0,
+      "threshold": 0.64
+    },
+    "threshold_0_5": {
+      "roc_auc": 0.7975750390054511,
+      "pr_auc": 0.32025578463916443,
+      "fpr": 0.21089480264332916,
+      "recall": 0.6473815461346634,
+      "precision": 0.1802277145237434,
+      "f1": 0.2819593787335723,
+      "expected_cost": 9439.0,
+      "cost_per_row": 0.3146333333333333,
+      "J": 9439.0,
+      "threshold": 0.5
+    }
+  },
+  "data": {
+    "dataset": "giveme",
+    "openml_id": 45577,
+    "positive": "1",
+    "split": "stratified_random_60_20_20",
+    "time_column": null,
+    "n": 150000,
+    "n_train": 90000,
+    "n_val": 30000,
+    "n_test": 30000,
+    "n_features": 10,
+    "seed": 0
+  }
+}
