@@ -1,0 +1,12 @@
+---
+description: Public documentation and reproducible research guidance
+alwaysApply: true
+---
+
+# Research documentation
+
+Keep public documentation focused on the method, evidence and reproducibility. Do not add internal document links or IDs, private working materials, unpublished manuscripts, personal academic details, or other access-restricted content.
+
+Write clearly and define terms on first use. Express formulas as text or LaTeX, not images. Use verified primary sources and distinguish prior work, planned experiments and completed measurements. Do not invent citations, results or claims of novelty.
+
+ImbHarness: не модель заявки. Короткий список шагов (веса, перевыборка только на обучении, порог), награда - ожидаемые потери на проверке из прошлого. Языковая модель клиента не оценивает. Сетка в коде: логистическая регрессия и при необходимости CatBoost, веса, undersample, oversample, SMOTE, порог по цене и по F1. Зафиксированные прогоны в репозитории: синтетика, Give Me Some Credit (OpenML 45577, логистическая регрессия) и credit-g (OpenML 31). Даты заявки в GMSC и credit-g нет, разрез случайный. Калибровка и агент в посчитанный кредитный прогон не входят. Не описывать их как уже сделанные.
